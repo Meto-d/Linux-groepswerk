@@ -4,7 +4,7 @@ Vervang **Persoon 1/2/3** door jullie namen tijdens de eerste groepsmeeting. Wer
 
 | Persoon | Werkpakket | Concrete taken | Documentatie en bewijs | Status |
 |---|---|---|---|---|
-| Persoon 1 | Serverbasis, netwerk en DHCP | Installeer de Linux-server/VM. Stel hostname en netwerk in. Configureer DHCP en controleer met een testclient of die een correct IP-adres krijgt. | Noteer installatie, netwerkplan en DHCP-instellingen in `documentatie/README.md`. Voeg testbewijs toe in `screenshots/`. | Te doen |
+| Persoon 1 | Serverbasis, netwerk en DHCP | Installeer de Linux-server/VM. Stel hostname en netwerk in. Configureer DHCP en controleer met een testclient of die een correct IP-adres krijgt. | Noteer installatie, netwerkplan en DHCP-instellingen in `documentatie/README.md`. Voeg testbewijs toe in `screenshots/`. | Afgerond |
 | Persoon 2 | SSH en FTP | Zodra de Linux-server van persoon 1 klaar en bereikbaar is: configureer SSH en FTP. Test SSH vanaf een andere computer en test FTP met een upload en download. | Noteer configuratie en testresultaten in `documentatie/README.md`. Voeg testbewijs toe in `screenshots/`. | Te doen |
 | Persoon 3 | Gameserver en monitoring | Zodra de Linux-server van persoon 1 klaar en bereikbaar is: installeer de gekozen gameserver en monitoring. Test of een client kan verbinden en of serverstatus en metrieken zichtbaar zijn. | Noteer installatie, poorten en tests in `documentatie/README.md`. Voeg testbewijs toe in `screenshots/`. | Te doen |
 
