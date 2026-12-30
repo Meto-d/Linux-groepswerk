@@ -96,6 +96,25 @@ Resultaat: de client kreeg een lease binnen de ingestelde pool. DNS-instellingen
 
 **Beveiliging:** gewone FTP is niet versleuteld. SFTP geeft dezelfde mappen en rechten via een versleutelde verbinding.
 
+### Voorbereidende test van SSH en FTP op een oefen-VM
+
+> Uitgevoerd op 30 december 2026 op een aparte Ubuntu Server 26.04.1-VM (`linuxoefen`, `192.168.79.139`), met dezelfde configuratiebestanden uit `configs/`. Dit is niet de groepsserver: daar moeten de tests nog uitgevoerd worden.
+
+| Test | Resultaat | Bewijs |
+|---|---|---|
+| SSH: inloggen met wachtwoord, banner zichtbaar | gelukt | [bekijk](../screenshots/oefen-vm/ssh-banner-wachtwoord.png) |
+| SSH: inloggen met sleutelpaar, wachtwoord uitgeschakeld | gelukt | [bekijk](../screenshots/oefen-vm/ssh-sleutel.png) |
+| SSH: `speler` krijgt geen shell | geweigerd, zoals verwacht | [bekijk](../screenshots/oefen-vm/sftp-geen-shell.png) |
+| FTP: mappen en rechten | correct | [bekijk](../screenshots/oefen-vm/ftp-maprechten.png) |
+| FTP: `vsftpd` actief | gelukt | [bekijk](../screenshots/oefen-vm/ftp-status.png) |
+| FTP: `ftpadmin` uploadt naar `uitslagen` | gelukt | [bekijk](../screenshots/oefen-vm/ftp-ftpadmin-upload.png) |
+| FTP: `speler` uploadt naar `uitslagen` | geweigerd (553), zoals verwacht | [bekijk](../screenshots/oefen-vm/ftp-speler-upload-geweigerd.png) |
+| FTP: `speler` downloadt uit `uitslagen` | gelukt | [bekijk](../screenshots/oefen-vm/ftp-speler-upload-geweigerd.png) |
+| FTP: `speler` verwijdert uit `uitslagen` | geweigerd (550), zoals verwacht | [bekijk](../screenshots/oefen-vm/ftp-speler-verwijderen-geweigerd.png) |
+| FTP: `speler` uploadt naar `uploads` | gelukt | geen screenshot |
+
+**Probleem tijdens het oefenen:** na een snapshot van de draaiende VM reageerde die niet meer (`irq 19: nobody cared`, netwerkkaart `e1000`). Oplossing: de VM resetten. Neem snapshots daarom met de VM uitgeschakeld.
+
 ## Gameserver
 Vul hier gekozen game, installatie, poorten en verbindingstest in.
 
