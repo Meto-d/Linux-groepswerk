@@ -36,10 +36,65 @@ Een Windows-testclient op VMnet2 kreeg via DHCP:
 Resultaat: de client kreeg een lease binnen de ingestelde pool. DNS-instellingen zijn voor deze test niet gevalideerd.
 
 ## SSH
-Vul hier installatie, veilige configuratie en verbindingstest in.
+> Status: voorbereid, nog te testen op de server. Alle stappen staan in [ssh-ftp-stappenplan.md](ssh-ftp-stappenplan.md).
+
+**Doel:** de server veilig op afstand beheren.
+
+**Installatie:** `sudo apt install openssh-server`
+
+**Configuratie:** [`configs/ssh/10-lanparty.conf`](../configs/ssh/10-lanparty.conf), op de server in `/etc/ssh/sshd_config.d/`.
+
+| Instelling | Waarom |
+|---|---|
+| `PasswordAuthentication yes` | Inloggen met gebruikersnaam en wachtwoord is verplicht in de opdracht |
+| `PubkeyAuthentication yes` | Inloggen met een sleutelpaar (bonus) |
+| `PermitRootLogin no` | Root kan niet rechtstreeks inloggen; beheer gebeurt met sudo |
+| `Banner` | Toont een waarschuwing voor het inloggen (bonus) |
+| `Match Group lanparty` | FTP-gebruikers krijgen alleen SFTP in de FTP-map, geen shell |
+
+**Test** (vanaf `<naam endpoint>`, IP `<endpoint-ip>`, naar `172.16.0.2`):
+
+| Test | Verwacht | Resultaat | Bewijs |
+|---|---|---|---|
+| Inloggen met wachtwoord | lukt | `<invullen>` | `ssh-wachtwoord.png` |
+| Banner bij het inloggen | zichtbaar | `<invullen>` | `ssh-banner.png` |
+| Inloggen met sleutel, wachtwoord uitgeschakeld | lukt | `<invullen>` | `ssh-sleutel.png` |
+
+**Problemen en oplossingen:** `<invullen>`
 
 ## FTP
-Vul hier gekozen FTP-server, configuratie en upload/downloadtest in.
+> Status: voorbereid, nog te testen op de server. Alle stappen staan in [ssh-ftp-stappenplan.md](ssh-ftp-stappenplan.md).
+
+**Doel:** bestanden uitwisselen tussen endpoints, bijvoorbeeld de uitslagen van de wedstrijden.
+
+**Installatie:** `sudo apt install vsftpd`
+
+**Configuratie:** [`configs/ftp/vsftpd.conf`](../configs/ftp/vsftpd.conf) en [`configs/ftp/vsftpd.userlist`](../configs/ftp/vsftpd.userlist), op de server in `/etc/`. Anoniem inloggen staat uit, alleen accounts in de userlist mogen binnen en niemand kan buiten de FTP-map.
+
+**Mappenstructuur** in `/srv/ftp/lanparty`:
+
+| Map | Inhoud | `ftpadmin` (organisator) | `speler` (deelnemer) | Rechten |
+|---|---|---|---|---|
+| `uitslagen` | Uitslagen van wedstrijden | lezen + wijzigen | alleen lezen | `755 ftpadmin:ftpadmin` |
+| `spelbestanden` | Installatiebestanden, maps en mods | lezen + wijzigen | alleen lezen | `755 ftpadmin:ftpadmin` |
+| `uploads` | Bestanden van deelnemers | lezen + wijzigen | lezen + wijzigen | `2775 ftpadmin:lanparty` |
+
+**Poorten:** 21/tcp, 40000-40100/tcp (passieve modus) en 22/tcp voor SFTP.
+
+**Test:**
+
+| Test | Verwacht | Resultaat | Bewijs |
+|---|---|---|---|
+| `ftpadmin` uploadt naar `uitslagen` | lukt | `<invullen>` | `ftp-ftpadmin.png` |
+| `speler` downloadt uit `uitslagen` | lukt | `<invullen>` | `ftp-speler-upload.png` |
+| `speler` uploadt naar of verwijdert uit `uitslagen` | geweigerd | `<invullen>` | `ftp-speler-geweigerd.png` |
+| `speler` uploadt naar `uploads` en downloadt terug | lukt | `<invullen>` | `ftp-speler-upload.png` |
+| `speler` gebruikt SFTP (bonus) | lukt | `<invullen>` | `sftp-speler.png` |
+| `speler` probeert een SSH-shell | geweigerd | `<invullen>` | `sftp-geen-shell.png` |
+
+**Problemen en oplossingen:** `<invullen>`
+
+**Beveiliging:** gewone FTP is niet versleuteld. SFTP geeft dezelfde mappen en rechten via een versleutelde verbinding.
 
 ## Gameserver
 Vul hier gekozen game, installatie, poorten en verbindingstest in.
